@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا | منارة للتطوير العقاري</title>
+  <meta name="description" content="تواصل مع فريق منارة للتطوير العقاري للاستفسار عن المشاريع والوحدات السكنية المتاحة." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .contact-section { background: var(--gray-50); }
+    .map-placeholder {
+      background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+      border-radius: var(--radius-lg);
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 2px dashed var(--blue-200);
+      margin-top: 1.5rem;
+      color: var(--blue-500);
+      font-size: 0.95rem;
+    }
+    .map-placeholder span { font-size: 3rem; }
+    .map-placeholder p { font-weight: 600; font-size: 1rem; color: var(--blue-700); }
+    .map-placeholder small { font-size: 0.85rem; color: var(--blue-400); }
+
+    .faq-section { background: white; }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item:hover { border-color: var(--blue-200); }
+    .faq-q {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      background: none;
+      border: none;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cairo', sans-serif;
+    }
+    .faq-icon { font-size: 1.2rem; transition: transform 0.3s; color: var(--blue-500); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 1.5rem;
+      font-size: 0.92rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.25rem; }
+    .form-submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--blue-500);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .form-submit-btn:hover { background: var(--blue-600); transform: translateY(-1px); box-shadow: 0 8px 25px rgba(37,99,199,0.4); }
+    .form-title { font-size: 1.4rem; font-weight: 900; color: var(--blue-900); margin-bottom: 0.25rem; font-family: 'Tajawal', sans-serif; }
+    .form-subtitle { font-size: 0.9rem; color: var(--gray-400); margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><div class="logo-icon">م</div><div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="projects.html">مشاريعنا</a></li>
+      <li><a href="guide.html">دليل العقارات</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="units.html">الوحدات المتاحة</a></li>
+      <li><a href="contact.html" class="nav-cta active">تواصل معنا</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="projects.html">مشاريعنا</a></li>
+    <li><a href="guide.html">دليل العقارات</a></li>
+    <li><a href="services.html">الخدمات</a></li>
+    <li><a href="units.html">الوحدات المتاحة</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>›</span><span>تواصل معنا</span></div>
+    <h1>تواصل معنا</h1>
+    <p>فريقنا جاهز للرد على جميع استفساراتك وتقديم أفضل الحلول لك</p>
+  </div>
+</div>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- نموذج التواصل -->
+      <div class="contact-form">
+        <h2 class="form-title">أرسل لنا رسالتك</h2>
+        <p class="form-subtitle">سيقوم فريقنا بالرد عليك خلال أربع وعشرين ساعة كحد أقصى.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">الاسم الكامل <span style="color:#e74c3c;">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="مثال: محمد عبدالله" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">رقم الهاتف <span style="color:#e74c3c;">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">موضوع الرسالة <span style="color:#e74c3c;">*</span></label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>اختر موضوع استفسارك</option>
+              <option value="inquiry">استفسار عن وحدة سكنية</option>
+              <option value="project">استفسار عن مشروع</option>
+              <option value="finance">استفسار عن خيارات التمويل</option>
+              <option value="visit">طلب جولة ميدانية</option>
+              <option value="other">موضوع آخر</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="project">المشروع المهتم به</label>
+            <select id="project" name="project">
+              <option value="" disabled selected>اختر المشروع (اختياري)</option>
+              <option value="oasis">واحة الأندلس - الرياض</option>
+              <option value="palm">نخيل الغرب - جدة</option>
+              <option value="jasmine">مجمع الياسمين - الدمام</option>
+              <option value="general">لست متأكدًا بعد</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">رسالتك <span style="color:#e74c3c;">*</span></label>
+            <textarea id="message" name="message" placeholder="اكتب رسالتك هنا... أخبرنا عن احتياجاتك أو استفساراتك بالتفصيل" required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit-btn">
+            <span>إرسال الرسالة</span>
+            <span>✉️</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- معلومات الاتصال والخريطة -->
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>رقم الهاتف</h4>
+            <p><a href="tel:+966500000000" style="color:var(--blue-600);text-decoration:none;">+966 50 000 0000</a></p>
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-top:3px;">الأحد إلى الخميس: 8 صباحًا - 6 مساءً</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>البريد الإلكتروني</h4>
+            <p><a href="mailto:info@manara-realestate.com" style="color:var(--blue-600);text-decoration:none;">info@manara-realestate.com</a></p>
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-top:3px;">نرد خلال 24 ساعة في أيام العمل</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>العنوان الرئيسي</h4>
+            <p>طريق الملك فهد، حي العليا</p>
+            <p>الرياض، المملكة العربية السعودية</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">💬</div>
+          <div>
+            <h4>واتساب</h4>
+            <p><a href="https://wa.me/966500000000" style="color:#25d366;text-decoration:none;font-weight:600;">تحدث معنا عبر واتساب</a></p>
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-top:3px;">متاح للرسائل النصية والمكالمات</p>
+          </div>
+        </div>
+
+        <!-- خريطة الموقع -->
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>موقعنا على الخريطة</p>
+          <small>طريق الملك فهد، حي العليا، الرياض</small>
+          <a href="https://maps.google.com" target="_blank" style="color:var(--blue-600);font-size:0.85rem;text-decoration:none;font-weight:600;margin-top:0.25rem;">فتح في خرائط غوغل ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة الشائعة -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">❓ الأسئلة الشائعة</div>
+      <h2 class="section-title">أسئلة يكثر طرحها</h2>
+      <p class="section-subtitle">إجابات على أبرز الاستفسارات التي يطرحها عملاؤنا.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">كيف يمكنني حجز وحدة سكنية؟<span class="faq-icon">+</span></button>
+        <div class="faq-a">يمكنك حجز وحدتك بسهولة من خلال التواصل مع فريق المبيعات عبر الهاتف أو واتساب أو نموذج الاتصال، وسيتولى مستشارنا إرشادك خطوة بخطوة.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">هل تتوفر خيارات تقسيط للوحدات؟<span class="faq-icon">+</span></button>
+        <div class="faq-a">نعم، نوفر خطط تقسيط مرنة تمتد من سنة إلى خمس عشرة سنة، كما نتعاون مع عدد من البنوك لتسهيل التمويل العقاري بأفضل الشروط.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">ما هي مدة ضمان البناء؟<span class="faq-icon">+</span></button>
+        <div class="faq-a">نقدم ضمانًا هيكليًا شاملًا لمدة عشر سنوات، وضمانًا على التشطيبات والتركيبات لمدة سنتين من تاريخ استلام الوحدة.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">هل يمكنني زيارة المشروع قبل الشراء؟<span class="faq-icon">+</span></button>
+        <div class="faq-a">بالطبع، نرحب بزيارتك لمواقع مشاريعنا في أي وقت خلال ساعات العمل، أو يمكننا ترتيب جولة افتراضية عبر الفيديو حتى من داخل منزلك.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">هل يمكن تخصيص تصميم الوحدة؟<span class="faq-icon">+</span></button>
+        <div class="faq-a">في بعض مشاريعنا قيد الإنشاء، نوفر إمكانية تعديل بعض التخطيطات الداخلية. تواصل مع مستشارنا لمعرفة ما هو متاح في مشروعك المفضل.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">ما هي خدمات ما بعد البيع التي تقدمونها؟<span class="faq-icon">+</span></button>
+        <div class="faq-a">نقدم خدمات صيانة دورية، وفريق دعم عملاء متاح للإجابة على استفساراتك، بالإضافة إلى خدمات إدارة العقار للوحدات المؤجرة.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon">م</div><div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div></a>
+        <p class="footer-desc">شركة رائدة في شراء الأراضي وتطوير المشاريع السكنية الفاخرة وبيع الوحدات بأعلى معايير الجودة.</p>
+        <div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">📷</a><a href="#" class="social-link">💼</a><a href="#" class="social-link">💬</a></div>
+      </div>
+      <div class="footer-col"><h4>التنقل السريع</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="guide.html">دليل العقارات</a></li><li><a href="services.html">الخدمات</a></li><li><a href="units.html">الوحدات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+      <div class="footer-col"><h4>خدماتنا</h4><ul><li><a href="services.html">شراء الأراضي</a></li><li><a href="services.html">تطوير المشاريع</a></li><li><a href="services.html">إدارة البناء</a></li><li><a href="services.html">بيع الوحدات</a></li></ul></div>
+      <div class="footer-col"><h4>تواصل معنا</h4><ul><li><a href="tel:+966500000000">📞 +966 50 000 0000</a></li><li><a href="mailto:info@manara-realestate.com">✉️ info@manara-realestate.com</a></li><li><a href="#">📍 الرياض، المملكة العربية السعودية</a></li><li><a href="#">🕐 الأحد - الخميس: 8 ص - 6 م</a></li></ul></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding:1.5rem 2rem;">
+    <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:0.85rem;color:rgba(255,255,255,0.45);flex-wrap:wrap;gap:0.5rem;">
+      <span>© 2024 منارة للتطوير العقاري. جميع الحقوق محفوظة.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#" style="color:rgba(255,255,255,0.45);text-decoration:none;">سياسة الخصوصية</a>
+        <a href="#" style="color:rgba(255,255,255,0.45);text-decoration:none;">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

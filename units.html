@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الوحدات المتاحة | منارة للتطوير العقاري</title>
+  <meta name="description" content="استعرض الوحدات السكنية المتاحة للبيع من منارة للتطوير العقاري: شقق وفيلات بمواصفات فاخرة وأسعار تنافسية." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .units-filter { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+    .filter-btn { padding: 0.6rem 1.4rem; border-radius: 100px; border: 1.5px solid var(--gray-200); background: white; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--gray-600); transition: var(--transition); font-family: 'Cairo', sans-serif; }
+    .filter-btn.active, .filter-btn:hover { background: var(--blue-500); color: white; border-color: var(--blue-500); }
+    .unit-features { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .unit-feat { display: flex; align-items: center; gap: 5px; background: var(--gray-50); padding: 0.3rem 0.75rem; border-radius: 100px; font-size: 0.8rem; color: var(--gray-600); border: 1px solid var(--gray-200); }
+    .whatsapp-btn { background: #25d366; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: var(--radius-md); font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Cairo', sans-serif; text-decoration: none; transition: var(--transition); }
+    .whatsapp-btn:hover { background: #20b858; transform: translateY(-1px); }
+    .contact-quick-btn { background: var(--blue-500); color: white; border: none; padding: 0.7rem 1.2rem; border-radius: var(--radius-md); font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: 'Cairo', sans-serif; text-decoration: none; transition: var(--transition); flex: 1; justify-content: center; }
+    .contact-quick-btn:hover { background: var(--blue-600); transform: translateY(-1px); }
+    .unit-actions { display: flex; gap: 0.5rem; margin-top: auto; }
+    .sold-overlay { position: absolute; inset: 0; background: rgba(10,22,40,0.6); display: flex; align-items: center; justify-content: center; }
+    .sold-badge { background: #e74c3c; color: white; padding: 0.5rem 1.5rem; border-radius: var(--radius-md); font-weight: 700; font-size: 1rem; font-family: 'Tajawal', sans-serif; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><div class="logo-icon">م</div><div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="projects.html">مشاريعنا</a></li>
+      <li><a href="guide.html">دليل العقارات</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="units.html" class="active">الوحدات المتاحة</a></li>
+      <li><a href="contact.html" class="nav-cta">تواصل معنا</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="projects.html">مشاريعنا</a></li>
+    <li><a href="guide.html">دليل العقارات</a></li>
+    <li><a href="services.html">الخدمات</a></li>
+    <li><a href="units.html">الوحدات المتاحة</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>›</span><span>الوحدات المتاحة</span></div>
+    <h1>الوحدات المتاحة للبيع</h1>
+    <p>اختر وحدتك المثالية من بين تشكيلة متنوعة من الشقق والفيلات الراقية</p>
+  </div>
+</div>
+
+<section style="background:var(--gray-50);">
+  <div class="container">
+    <div class="units-filter">
+      <button class="filter-btn active">الكل</button>
+      <button class="filter-btn">شقق</button>
+      <button class="filter-btn">فيلات</button>
+      <button class="filter-btn">استوديو</button>
+      <button class="filter-btn">واحة الأندلس</button>
+      <button class="filter-btn">نخيل الغرب</button>
+    </div>
+
+    <div class="units-grid">
+
+      <!-- وحدة 1 -->
+      <div class="unit-card">
+        <div class="unit-img" style="position:relative;">
+          <img src="images/unit_interior.png" alt="شقة فاخرة من 3 غرف" loading="lazy" />
+          <span class="project-badge badge-sale" style="position:absolute;top:1rem;right:1rem;">متاح للبيع</span>
+        </div>
+        <div class="unit-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="unit-type">🏠 شقة</span>
+            <span style="font-size:0.8rem;color:var(--gray-400);">واحة الأندلس - الرياض</span>
+          </div>
+          <h3 class="unit-name">شقة فاخرة 3 غرف</h3>
+          <div class="unit-features">
+            <span class="unit-feat">🛏 3 غرف نوم</span>
+            <span class="unit-feat">🛁 2 حمام</span>
+            <span class="unit-feat">🅿 موقف خاص</span>
+          </div>
+          <div class="unit-specs">
+            <div class="unit-spec">📐 <span>185 م²</span></div>
+            <div class="unit-spec">🏢 <span>الطابق 3</span></div>
+            <div class="unit-spec">🌇 <span>إطلالة حديقة</span></div>
+          </div>
+          <div class="unit-price">1,250,000 ريال <span>/ للوحدة الكاملة</span></div>
+          <div class="unit-actions">
+            <a href="contact.html" class="contact-quick-btn">📋 استفسار</a>
+            <a href="https://wa.me/966500000000" class="whatsapp-btn">💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- وحدة 2 -->
+      <div class="unit-card">
+        <div class="unit-img" style="position:relative;">
+          <img src="images/project1.png" alt="فيلا فاخرة 4 غرف" loading="lazy" />
+          <span class="project-badge badge-sale" style="position:absolute;top:1rem;right:1rem;">متاح للبيع</span>
+        </div>
+        <div class="unit-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="unit-type">🏡 فيلا</span>
+            <span style="font-size:0.8rem;color:var(--gray-400);">الياسمين - الدمام</span>
+          </div>
+          <h3 class="unit-name">فيلا مستقلة فاخرة</h3>
+          <div class="unit-features">
+            <span class="unit-feat">🛏 4 غرف نوم</span>
+            <span class="unit-feat">🛁 3 حمام</span>
+            <span class="unit-feat">🌳 حديقة خاصة</span>
+          </div>
+          <div class="unit-specs">
+            <div class="unit-spec">📐 <span>350 م²</span></div>
+            <div class="unit-spec">🏢 <span>دورين</span></div>
+            <div class="unit-spec">🌿 <span>حديقة خاصة</span></div>
+          </div>
+          <div class="unit-price">2,800,000 ريال <span>/ للوحدة الكاملة</span></div>
+          <div class="unit-actions">
+            <a href="contact.html" class="contact-quick-btn">📋 استفسار</a>
+            <a href="https://wa.me/966500000000" class="whatsapp-btn">💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- وحدة 3 -->
+      <div class="unit-card">
+        <div class="unit-img" style="position:relative;">
+          <img src="images/project2.png" alt="شقة من غرفتين جدة" loading="lazy" />
+          <span class="project-badge badge-active" style="position:absolute;top:1rem;right:1rem;">قيد الإنشاء</span>
+        </div>
+        <div class="unit-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="unit-type">🏠 شقة</span>
+            <span style="font-size:0.8rem;color:var(--gray-400);">نخيل الغرب - جدة</span>
+          </div>
+          <h3 class="unit-name">شقة مميزة غرفتين</h3>
+          <div class="unit-features">
+            <span class="unit-feat">🛏 2 غرف نوم</span>
+            <span class="unit-feat">🛁 2 حمام</span>
+            <span class="unit-feat">🌊 إطلالة بحر</span>
+          </div>
+          <div class="unit-specs">
+            <div class="unit-spec">📐 <span>130 م²</span></div>
+            <div class="unit-spec">🏢 <span>الطابق 12</span></div>
+            <div class="unit-spec">🌅 <span>إطلالة بحرية</span></div>
+          </div>
+          <div class="unit-price">980,000 ريال <span>/ سعر الحجز المبكر</span></div>
+          <div class="unit-actions">
+            <a href="contact.html" class="contact-quick-btn">📋 استفسار</a>
+            <a href="https://wa.me/966500000000" class="whatsapp-btn">💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- وحدة 4 - استوديو -->
+      <div class="unit-card">
+        <div class="unit-img" style="position:relative;">
+          <img src="images/unit_interior.png" alt="استوديو فاخر" loading="lazy" />
+          <span class="project-badge badge-sale" style="position:absolute;top:1rem;right:1rem;">متاح للبيع</span>
+        </div>
+        <div class="unit-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="unit-type">🏨 استوديو</span>
+            <span style="font-size:0.8rem;color:var(--gray-400);">نخيل الغرب - جدة</span>
+          </div>
+          <h3 class="unit-name">استوديو فاخر مفروش</h3>
+          <div class="unit-features">
+            <span class="unit-feat">🛏 غرفة مفتوحة</span>
+            <span class="unit-feat">🛁 حمام</span>
+            <span class="unit-feat">🍽 مطبخ مجهز</span>
+          </div>
+          <div class="unit-specs">
+            <div class="unit-spec">📐 <span>75 م²</span></div>
+            <div class="unit-spec">🏢 <span>الطابق 8</span></div>
+            <div class="unit-spec">🏙 <span>إطلالة مدينة</span></div>
+          </div>
+          <div class="unit-price">480,000 ريال <span>/ للوحدة الكاملة</span></div>
+          <div class="unit-actions">
+            <a href="contact.html" class="contact-quick-btn">📋 استفسار</a>
+            <a href="https://wa.me/966500000000" class="whatsapp-btn">💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- وحدة 5 -->
+      <div class="unit-card">
+        <div class="unit-img" style="position:relative;">
+          <img src="images/project3.png" alt="فيلا دوبلكس" loading="lazy" />
+          <span class="project-badge badge-sale" style="position:absolute;top:1rem;right:1rem;">متاح للبيع</span>
+        </div>
+        <div class="unit-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="unit-type">🏡 فيلا</span>
+            <span style="font-size:0.8rem;color:var(--gray-400);">واحة الأندلس - الرياض</span>
+          </div>
+          <h3 class="unit-name">فيلا دوبلكس 5 غرف</h3>
+          <div class="unit-features">
+            <span class="unit-feat">🛏 5 غرف نوم</span>
+            <span class="unit-feat">🛁 4 حمام</span>
+            <span class="unit-feat">🏊 مسبح خاص</span>
+          </div>
+          <div class="unit-specs">
+            <div class="unit-spec">📐 <span>480 م²</span></div>
+            <div class="unit-spec">🏢 <span>دورين + سطح</span></div>
+            <div class="unit-spec">🅿 <span>موقفان</span></div>
+          </div>
+          <div class="unit-price">4,200,000 ريال <span>/ للوحدة الكاملة</span></div>
+          <div class="unit-actions">
+            <a href="contact.html" class="contact-quick-btn">📋 استفسار</a>
+            <a href="https://wa.me/966500000000" class="whatsapp-btn">💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- وحدة 6 - مباعة -->
+      <div class="unit-card">
+        <div class="unit-img" style="position:relative;">
+          <img src="images/project2.png" alt="شقة بنتهاوس" loading="lazy" />
+          <div class="sold-overlay"><div class="sold-badge">تم البيع</div></div>
+        </div>
+        <div class="unit-body" style="opacity:0.6;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span class="unit-type">🌆 بنتهاوس</span>
+            <span style="font-size:0.8rem;color:var(--gray-400);">نخيل الغرب - جدة</span>
+          </div>
+          <h3 class="unit-name">بنتهاوس سطح فاخر</h3>
+          <div class="unit-features">
+            <span class="unit-feat">🛏 4 غرف نوم</span>
+            <span class="unit-feat">🛁 3 حمام</span>
+            <span class="unit-feat">🌇 سطح خاص</span>
+          </div>
+          <div class="unit-specs">
+            <div class="unit-spec">📐 <span>320 م²</span></div>
+            <div class="unit-spec">🏢 <span>الطابق الأخير</span></div>
+          </div>
+          <div class="unit-price" style="color:var(--gray-400);">تم البيع</div>
+          <div class="unit-actions">
+            <a href="contact.html" class="contact-quick-btn" style="opacity:0.5;pointer-events:none;">📋 استفسار</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ملاحظة -->
+    <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-lg);padding:1.5rem 2rem;margin-top:3rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <span style="font-size:1.5rem;">💡</span>
+      <div>
+        <h4 style="font-weight:700;color:var(--blue-900);margin-bottom:0.25rem;font-family:'Tajawal',sans-serif;">هل لم تجد الوحدة المناسبة؟</h4>
+        <p style="font-size:0.9rem;color:var(--gray-600);">تواصل معنا وأخبرنا بمتطلباتك وسنجد لك الوحدة المثالية أو نضعك على قائمة الاهتمام لمشاريعنا القادمة.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary" style="margin-right:auto;">تواصل معنا الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- خيارات التمويل -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">💰 التمويل</div>
+      <h2 class="section-title">خيارات سداد مرنة</h2>
+      <p class="section-subtitle">نقدم حلولًا تمويلية متنوعة لتيسير حصولك على وحدتك السكنية.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏦</div>
+        <h3 class="service-title">التمويل البنكي</h3>
+        <p class="service-desc">نتعاون مع أبرز البنوك في المملكة لتقديم حلول تمويل متوافقة مع أحكام الشريعة الإسلامية بأرقام فائدة تنافسية ومريحة.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3 class="service-title">الدفع على مراحل</h3>
+        <p class="service-desc">خطط دفع مرنة تتيح لك تقسيم سعر الوحدة على مراحل واضحة ترتبط بمراحل تنفيذ المشروع.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎁</div>
+        <h3 class="service-title">عروض الحجز المبكر</h3>
+        <p class="service-desc">احجز مبكرًا واستفد من أسعار خاصة ومزايا حصرية غير متاحة بعد اكتمال المشروع.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤝</div>
+        <h3 class="service-title">الدفع النقدي الكامل</h3>
+        <p class="service-desc">يحصل من يختار الدفع الكامل على خصومات حصرية وأولوية في اختيار الوحدة والطابق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon">م</div><div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div></a>
+        <p class="footer-desc">شركة رائدة في شراء الأراضي وتطوير المشاريع السكنية الفاخرة.</p>
+        <div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">📷</a><a href="#" class="social-link">💼</a><a href="#" class="social-link">💬</a></div>
+      </div>
+      <div class="footer-col"><h4>الصفحات</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="guide.html">دليل العقارات</a></li><li><a href="services.html">الخدمات</a></li><li><a href="units.html">الوحدات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+      <div class="footer-col"><h4>خدماتنا</h4><ul><li><a href="services.html">شراء الأراضي</a></li><li><a href="services.html">تطوير المشاريع</a></li><li><a href="services.html">إدارة البناء</a></li><li><a href="services.html">بيع الوحدات</a></li></ul></div>
+      <div class="footer-col"><h4>تواصل معنا</h4><ul><li><a href="tel:+966500000000">📞 +966 50 000 0000</a></li><li><a href="mailto:info@manara-realestate.com">✉️ info@manara-realestate.com</a></li><li><a href="#">📍 الرياض، المملكة العربية السعودية</a></li></ul></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding:1.5rem 2rem;text-align:center;font-size:0.85rem;color:rgba(255,255,255,0.45);">© 2024 منارة للتطوير العقاري. جميع الحقوق محفوظة.</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

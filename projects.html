@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشاريعنا | منارة للتطوير العقاري</title>
+  <meta name="description" content="استعرض مشاريع منارة للتطوير العقاري الحالية والمكتملة في الرياض وجدة والدمام." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--gray-200);
+      background: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      transition: var(--transition);
+      font-family: 'Cairo', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--blue-500);
+      color: white;
+      border-color: var(--blue-500);
+    }
+    .project-card-full {
+      background: white;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-100);
+      transition: var(--transition);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .project-card-full:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+    .project-card-full .project-img { height: 340px; }
+    .project-card-full .project-img img { width: 100%; height: 100%; object-fit: cover; }
+    .project-card-full-body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .project-card-full .project-name { font-size: 1.5rem; }
+    .features-list { list-style: none; margin: 1.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .features-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--gray-700); }
+    .features-list li::before { content: '▸'; color: var(--blue-500); font-size: 0.75rem; }
+
+    @media (max-width: 768px) {
+      .project-card-full { grid-template-columns: 1fr; }
+      .project-card-full .project-img { height: 240px; }
+      .project-card-full-body { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">م</div>
+      <div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="projects.html" class="active">مشاريعنا</a></li>
+      <li><a href="guide.html">دليل العقارات</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="units.html">الوحدات المتاحة</a></li>
+      <li><a href="contact.html" class="nav-cta">تواصل معنا</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="projects.html">مشاريعنا</a></li>
+    <li><a href="guide.html">دليل العقارات</a></li>
+    <li><a href="services.html">الخدمات</a></li>
+    <li><a href="units.html">الوحدات المتاحة</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>›</span><span>مشاريعنا</span></div>
+    <h1>مشاريعنا</h1>
+    <p>محفظة متنوعة من المشاريع السكنية الراقية في أرقى المواقع</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active">جميع المشاريع</button>
+      <button class="filter-btn">متاح للبيع</button>
+      <button class="filter-btn">قيد الإنشاء</button>
+      <button class="filter-btn">مكتمل</button>
+      <button class="filter-btn">الرياض</button>
+      <button class="filter-btn">جدة</button>
+      <button class="filter-btn">الدمام</button>
+    </div>
+
+    <!-- مشروع 1 -->
+    <div class="project-card-full" style="margin-bottom:2rem;">
+      <div class="project-img" style="position:relative;">
+        <img src="images/project1.png" alt="واحة الأندلس" loading="lazy" />
+        <span class="project-badge badge-sale" style="position:absolute;top:1rem;right:1rem;">متاح للبيع</span>
+      </div>
+      <div class="project-card-full-body">
+        <div class="project-location">📍 الرياض - حي النرجس</div>
+        <h2 class="project-name">واحة الأندلس السكنية</h2>
+        <p class="project-desc">مجمع سكني فاخر متكامل الخدمات يضم مئة وعشرين وحدة سكنية بين شقق من غرفة إلى أربع غرف، وفيلات مستقلة بتصاميم أندلسية عصرية تجمع بين الأصالة والحداثة.</p>
+        <div class="project-meta" style="margin:1rem 0;">
+          <div class="project-meta-item"><span class="label">عدد الوحدات</span><span class="value">120 وحدة</span></div>
+          <div class="project-meta-item"><span class="label">المساحات</span><span class="value">120 - 350 م²</span></div>
+          <div class="project-meta-item"><span class="label">التسليم</span><span class="value">فوري</span></div>
+        </div>
+        <ul class="features-list">
+          <li>حديقة مركزية مشتركة مع مسارات المشي</li>
+          <li>مسبح عائلية وصالة ألعاب رياضية</li>
+          <li>موقف سيارات أرضي وسفلي</li>
+          <li>أمن وحراسة على مدار الساعة</li>
+          <li>قريب من المدارس والمراكز التجارية</li>
+        </ul>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="units.html" class="btn btn-primary">الوحدات المتاحة</a>
+          <a href="contact.html" class="btn btn-outline-blue">استفسر الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- مشروع 2 -->
+    <div class="project-card-full" style="margin-bottom:2rem;">
+      <div class="project-card-full-body" style="order:2; padding:2.5rem;">
+        <div class="project-location">📍 جدة - حي الحمراء</div>
+        <h2 class="project-name">نخيل الغرب السكني</h2>
+        <p class="project-desc">برج سكني عصري من عشرين طابقًا يوفر إطلالات بانورامية رائعة على البحر الأحمر، مع وحدات تتراوح بين الاستوديو والوحدات المكونة من ثلاث غرف وتشطيبات فندقية فاخرة.</p>
+        <div class="project-meta" style="margin:1rem 0;">
+          <div class="project-meta-item"><span class="label">عدد الوحدات</span><span class="value">85 وحدة</span></div>
+          <div class="project-meta-item"><span class="label">المساحات</span><span class="value">90 - 220 م²</span></div>
+          <div class="project-meta-item"><span class="label">التسليم</span><span class="value">2025</span></div>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:#fef3cd;color:#92400e;padding:0.4rem 1rem;border-radius:100px;font-size:0.82rem;font-weight:600;margin-bottom:0.75rem;">🚧 قيد الإنشاء - نسبة الإنجاز 70%</div>
+        <ul class="features-list">
+          <li>إطلالة على البحر الأحمر من معظم الوحدات</li>
+          <li>صالة استقبال فندقية وخدمات لوبي متكاملة</li>
+          <li>مسبح على السطح وصالة رياضية مجهزة</li>
+          <li>تشطيبات سوبر لوكس بمواد من أوروبا</li>
+        </ul>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="units.html" class="btn btn-primary">احجز وحدتك</a>
+          <a href="contact.html" class="btn btn-outline-blue">استفسر الآن</a>
+        </div>
+      </div>
+      <div class="project-img" style="position:relative;order:1;">
+        <img src="images/project2.png" alt="نخيل الغرب" loading="lazy" />
+        <span class="project-badge badge-active" style="position:absolute;top:1rem;right:1rem;">قيد الإنشاء</span>
+      </div>
+    </div>
+
+    <!-- مشروع 3 -->
+    <div class="project-card-full">
+      <div class="project-img" style="position:relative;">
+        <img src="images/project3.png" alt="الياسمين الفاخر" loading="lazy" />
+        <span class="project-badge badge-complete" style="position:absolute;top:1rem;right:1rem;">مكتمل</span>
+      </div>
+      <div class="project-card-full-body">
+        <div class="project-location">📍 الدمام - حي اليرموك</div>
+        <h2 class="project-name">مجمع الياسمين الفاخر</h2>
+        <p class="project-desc">مشروع فيلات مستقلة مكتمل التسليم في حي اليرموك الراقي بالدمام. يضم ستين فيلا بتصاميم عصرية وحدائق خاصة وملاعب أطفال ومناطق خضراء واسعة.</p>
+        <div class="project-meta" style="margin:1rem 0;">
+          <div class="project-meta-item"><span class="label">عدد الوحدات</span><span class="value">60 فيلا</span></div>
+          <div class="project-meta-item"><span class="label">المساحات</span><span class="value">280 - 500 م²</span></div>
+          <div class="project-meta-item"><span class="label">الحالة</span><span class="value">مكتمل</span></div>
+        </div>
+        <ul class="features-list">
+          <li>فيلات مستقلة بحدائق خاصة ومسبح اختياري</li>
+          <li>ملاعب أطفال ومناطق ترفيه داخلية</li>
+          <li>بوابات إلكترونية وكاميرات مراقبة 24/7</li>
+          <li>بنية تحتية كاملة: ألياف بصرية، غاز، طاقة شمسية</li>
+        </ul>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">تواصل معنا</a>
+          <a href="about.html" class="btn btn-outline-blue">تعرف علينا</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,var(--blue-600),var(--blue-500));padding:5rem 2rem;text-align:center;color:white;">
+  <div class="container">
+    <h2 style="font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;margin-bottom:1rem;font-family:'Tajawal',sans-serif;">هل تبحث عن مشروعك المثالي؟</h2>
+    <p style="font-size:1.1rem;color:rgba(255,255,255,0.85);max-width:560px;margin:0 auto 2rem;">يسعدنا مساعدتك في إيجاد الوحدة التي تناسب احتياجاتك وميزانيتك.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-gold">احجز استشارة مجانية</a>
+      <a href="units.html" class="btn btn-outline">استعرض الوحدات</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon">م</div><div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div></a>
+        <p class="footer-desc">شركة رائدة في شراء الأراضي وتطوير المشاريع السكنية الفاخرة.</p>
+        <div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">📷</a><a href="#" class="social-link">💼</a><a href="#" class="social-link">💬</a></div>
+      </div>
+      <div class="footer-col"><h4>الصفحات</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li><li><a href="projects.html">مشاريعنا</a></li><li><a href="guide.html">دليل العقارات</a></li><li><a href="services.html">الخدمات</a></li><li><a href="units.html">الوحدات</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+      <div class="footer-col"><h4>خدماتنا</h4><ul><li><a href="services.html">شراء الأراضي</a></li><li><a href="services.html">تطوير المشاريع</a></li><li><a href="services.html">إدارة البناء</a></li><li><a href="services.html">بيع الوحدات</a></li></ul></div>
+      <div class="footer-col"><h4>تواصل معنا</h4><ul><li><a href="tel:+966500000000">📞 +966 50 000 0000</a></li><li><a href="mailto:info@manara-realestate.com">✉️ info@manara-realestate.com</a></li><li><a href="#">📍 الرياض، المملكة العربية السعودية</a></li></ul></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding:1.5rem 2rem;text-align:center;font-size:0.85rem;color:rgba(255,255,255,0.45);">© 2024 منارة للتطوير العقاري. جميع الحقوق محفوظة.</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من نحن | منارة للتطوير العقاري</title>
+  <meta name="description" content="تعرف على قصة منارة للتطوير العقاري ورؤيتها ورسالتها وقيمها في تطوير المشاريع السكنية الفاخرة." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .about-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 500px;
+      box-shadow: var(--shadow-xl);
+    }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid var(--gray-100);
+    }
+    .about-img-badge .big-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--blue-600);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1;
+    }
+    .about-img-badge p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.4; }
+
+    .vmv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .vmv-card {
+      padding: 2.5rem 2rem;
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .vmv-card.vision { background: linear-gradient(135deg, var(--blue-600), var(--blue-500)); color: white; }
+    .vmv-card.mission { background: white; border: 1px solid var(--gray-100); box-shadow: var(--shadow-md); }
+    .vmv-card.values-card { background: var(--blue-50); border: 1px solid var(--blue-100); }
+
+    .vmv-icon { font-size: 2.8rem; margin-bottom: 1.2rem; display: block; }
+    .vmv-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; opacity: 0.8; }
+    .vmv-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 1rem; font-family: 'Tajawal', sans-serif; }
+    .vmv-card.vision .vmv-title { color: white; }
+    .vmv-card.mission .vmv-title { color: var(--blue-900); }
+    .vmv-card.values-card .vmv-title { color: var(--blue-900); }
+    .vmv-desc { font-size: 0.92rem; line-height: 1.8; }
+    .vmv-card.vision .vmv-desc { color: rgba(255,255,255,0.9); }
+    .vmv-card.mission .vmv-desc { color: var(--gray-600); }
+    .vmv-card.values-card .vmv-desc { color: var(--blue-800); }
+
+    .team-section { background: var(--gray-50); }
+    .timeline-section { background: white; }
+    .timeline {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 24px;
+      width: 2px;
+      background: var(--blue-100);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--blue-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 900;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(37,99,199,0.3);
+      font-family: 'Tajawal', sans-serif;
+    }
+    .timeline-content {
+      flex: 1;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-year { font-size: 0.85rem; font-weight: 700; color: var(--blue-500); margin-bottom: 0.3rem; }
+    .timeline-title { font-size: 1.05rem; font-weight: 800; color: var(--blue-900); margin-bottom: 0.4rem; font-family: 'Tajawal', sans-serif; }
+    .timeline-desc { font-size: 0.88rem; color: var(--gray-600); line-height: 1.7; }
+
+    @media (max-width: 768px) {
+      .about-story { grid-template-columns: 1fr; }
+      .about-img-main { height: 300px; }
+      .about-img-badge { left: 1rem; bottom: -1rem; }
+      .vmv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">م</div>
+      <div class="logo-text">
+        <span class="logo-name">منارة</span>
+        <span class="logo-sub">للتطوير العقاري</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html" class="active">من نحن</a></li>
+      <li><a href="projects.html">مشاريعنا</a></li>
+      <li><a href="guide.html">دليل العقارات</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="units.html">الوحدات المتاحة</a></li>
+      <li><a href="contact.html" class="nav-cta">تواصل معنا</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="projects.html">مشاريعنا</a></li>
+    <li><a href="guide.html">دليل العقارات</a></li>
+    <li><a href="services.html">الخدمات</a></li>
+    <li><a href="units.html">الوحدات المتاحة</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+</div>
+
+<!-- رأس الصفحة -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">الرئيسية</a>
+      <span>›</span>
+      <span>من نحن</span>
+    </div>
+    <h1>من نحن</h1>
+    <p>قصة نجاح تمتد لأكثر من خمسة عشر عامًا في عالم التطوير العقاري</p>
+  </div>
+</div>
+
+<!-- قصة الشركة -->
+<section>
+  <div class="container">
+    <div class="about-story">
+      <div class="about-img-wrap">
+        <div class="about-img-main">
+          <img src="images/project1.png" alt="منارة للتطوير العقاري" loading="lazy" />
+        </div>
+        <div class="about-img-badge">
+          <div class="big-num">15+</div>
+          <div>
+            <p style="font-weight:700; color:var(--blue-900); font-size:0.9rem;">سنة خبرة</p>
+            <p>في التطوير العقاري</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag">🕌 قصتنا</div>
+        <h2 class="section-title" style="text-align:right; margin-top:0.5rem;">رحلة من الحلم إلى الواقع</h2>
+        <p style="color:var(--gray-600); line-height:1.9; margin-bottom:1rem;">
+          تأسست منارة للتطوير العقاري على يد مجموعة من المهندسين والخبراء العقاريين الذين آمنوا بأن التطوير العقاري ليس مجرد تشييد مبانٍ، بل هو فن في صياغة بيئة حياة كاملة تليق بساكنيها.
+        </p>
+        <p style="color:var(--gray-600); line-height:1.9; margin-bottom:1rem;">
+          منذ انطلاقنا عام 2009، قدمنا أكثر من خمسين مشروعًا سكنيًا في مختلف مدن المملكة العربية السعودية، وسلّمنا أكثر من ألفي وحدة سكنية لعائلات تثق في اسم منارة وتفخر بالانتماء إلى مجتمعاتنا.
+        </p>
+        <p style="color:var(--gray-600); line-height:1.9; margin-bottom:1.5rem;">
+          نؤمن أن كل قطعة أرض تحمل في طياتها إمكانية لتحويلها إلى منزل يحلم به أصحابه. مهمتنا هي اكتشاف هذه الإمكانيات وتحويلها إلى حقيقة تسعد عملاءنا وتمنحهم الاستقرار والراحة التي يستحقونها.
+        </p>
+        <ul class="check-list">
+          <li>تأسسنا عام 2009 وتوسعنا في ثلاث مدن رئيسية</li>
+          <li>فريق يضم أكثر من مئة وخمسين محترفًا في العقار والهندسة</li>
+          <li>شراكات موثوقة مع أكبر شركات المقاولات والتصميم</li>
+          <li>سجل نظيف وسمعة طيبة عبر خمسة عشر عامًا من العمل</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- الرؤية والرسالة والقيم -->
+<section style="background:var(--gray-50);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🎯 هويتنا</div>
+      <h2 class="section-title">رؤيتنا ورسالتنا وقيمنا</h2>
+      <p class="section-subtitle">المبادئ التي ترسم طريقنا وتوجه كل قرار نتخذه.</p>
+    </div>
+    <div class="vmv-grid">
+      <div class="vmv-card vision">
+        <span class="vmv-icon">🔭</span>
+        <p class="vmv-label">رؤيتنا</p>
+        <h3 class="vmv-title">أن نكون الخيار الأول</h3>
+        <p class="vmv-desc">
+          نسعى لأن تكون منارة الاسم الأول الذي يتبادر إلى الذهن عند البحث عن تطوير عقاري موثوق وراقٍ في المملكة العربية السعودية، بناءً على سمعة راسخة ومشاريع تتحدث عن نفسها.
+        </p>
+      </div>
+      <div class="vmv-card mission">
+        <span class="vmv-icon">🎯</span>
+        <p class="vmv-label" style="color:var(--blue-500);">رسالتنا</p>
+        <h3 class="vmv-title">تحويل الأراضي إلى أحلام</h3>
+        <p class="vmv-desc">
+          رسالتنا هي تطوير مشاريع سكنية عالية الجودة تجمع بين الاستدامة والجمال الوظيفي، وتقديم تجربة شراء شفافة وآمنة تمنح عملاءنا الثقة والراحة التي يستحقونها.
+        </p>
+      </div>
+      <div class="vmv-card values-card">
+        <span class="vmv-icon">💎</span>
+        <p class="vmv-label" style="color:var(--blue-600);">قيمنا</p>
+        <h3 class="vmv-title">ما نؤمن به دائمًا</h3>
+        <p class="vmv-desc">
+          النزاهة في كل تعامل، الجودة بلا مساومة، الاحترام لكل عميل، الالتزام بكل وعد، والابتكار في كل مشروع. هذه ليست شعارات، بل طريقة عملنا اليومية.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قيم الشركة -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">⚡ قيمنا الجوهرية</div>
+      <h2 class="section-title">المبادئ التي نعمل بها</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon">🤝</span>
+        <h3 class="value-title">النزاهة والأمانة</h3>
+        <p class="value-desc">كل صفقة نبنيها على أسس الصدق والوضوح والشفافية الكاملة مع عملائنا وشركائنا.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🏆</span>
+        <h3 class="value-title">التميز والجودة</h3>
+        <p class="value-desc">نرفض التوسط ونسعى دومًا للتميز في كل تفصيلة سواء في التصميم أو البناء أو خدمة العميل.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">💡</span>
+        <h3 class="value-title">الابتكار والتطوير</h3>
+        <p class="value-desc">نواكب أحدث التقنيات والاتجاهات المعمارية العالمية لنقدم مشاريع تواكب المستقبل.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🌱</span>
+        <h3 class="value-title">الاستدامة البيئية</h3>
+        <p class="value-desc">نعتمد معايير البناء الأخضر وتقنيات ترشيد الطاقة لبناء مجتمعات صديقة للبيئة.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">👥</span>
+        <h3 class="value-title">التركيز على العميل</h3>
+        <p class="value-desc">عميلنا هو قلب عملنا. نستمع جيدًا لاحتياجاته ونضعها في مركز كل قرار نتخذه.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🤲</span>
+        <h3 class="value-title">المسؤولية الاجتماعية</h3>
+        <p class="value-desc">نساهم في تنمية المجتمع من خلال مشاريع تخدم احتياجاته الحقيقية وتدعم اقتصاده المحلي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- المسيرة الزمنية -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📅 مسيرتنا</div>
+      <h2 class="section-title">عقد ونصف من الإنجازات</h2>
+      <p class="section-subtitle">المحطات الأبرز في رحلة نمونا وتطورنا.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">2009</div>
+        <div class="timeline-content">
+          <p class="timeline-year">2009</p>
+          <h3 class="timeline-title">التأسيس والانطلاق</h3>
+          <p class="timeline-desc">تأسيس الشركة في الرياض وإطلاق أول مشروع سكني بست وثلاثين وحدة في حي النرجس.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2013</div>
+        <div class="timeline-content">
+          <p class="timeline-year">2013</p>
+          <h3 class="timeline-title">التوسع إلى جدة</h3>
+          <p class="timeline-desc">افتتحنا فرعنا في جدة وأطلقنا مشروع نخيل الغرب الذي استقطب إقبالًا واسعًا.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2017</div>
+        <div class="timeline-content">
+          <p class="timeline-year">2017</p>
+          <h3 class="timeline-title">انطلاق مشاريع الدمام</h3>
+          <p class="timeline-desc">توسعنا إلى المنطقة الشرقية بمشروع الياسمين الفاخر وأسسنا حضورًا راسخًا هناك.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2021</div>
+        <div class="timeline-content">
+          <p class="timeline-year">2021</p>
+          <h3 class="timeline-title">ألف وحدة مسلّمة</h3>
+          <p class="timeline-desc">احتفلنا بتسليم الوحدة السكنية الألف، معلمًا فارقًا في مسيرة ثقة عملائنا بنا.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2024</div>
+        <div class="timeline-content">
+          <p class="timeline-year">2024</p>
+          <h3 class="timeline-title">الريادة والاستمرار</h3>
+          <p class="timeline-desc">أكثر من ألفي وحدة مسلّمة وعشرة مشاريع قيد التنفيذ وخطط توسع طموحة لمستقبل مشرق.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- شريط الإحصائيات -->
+<div class="stats-bar">
+  <div class="stats-bar-grid">
+    <div class="stat-item"><h3>+50</h3><p>مشروع منجز</p></div>
+    <div class="stat-item"><h3>+2000</h3><p>وحدة مسلّمة</p></div>
+    <div class="stat-item"><h3>+150</h3><p>موظف متخصص</p></div>
+    <div class="stat-item"><h3>3</h3><p>مدن رئيسية</p></div>
+  </div>
+</div>
+
+<!-- تذييل -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">م</div>
+          <div class="logo-text"><span class="logo-name">منارة</span><span class="logo-sub">للتطوير العقاري</span></div>
+        </a>
+        <p class="footer-desc">شركة رائدة في شراء الأراضي وتطوير المشاريع السكنية الفاخرة وبيع الوحدات بأعلى معايير الجودة.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">💼</a>
+          <a href="#" class="social-link">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>التنقل السريع</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="projects.html">مشاريعنا</a></li>
+          <li><a href="guide.html">دليل العقارات</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="units.html">الوحدات</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="services.html">شراء الأراضي</a></li>
+          <li><a href="services.html">تطوير المشاريع</a></li>
+          <li><a href="services.html">إدارة البناء</a></li>
+          <li><a href="services.html">بيع الوحدات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="tel:+966500000000">📞 +966 50 000 0000</a></li>
+          <li><a href="mailto:info@manara-realestate.com">✉️ info@manara-realestate.com</a></li>
+          <li><a href="#">📍 الرياض، المملكة العربية السعودية</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08); padding:1.5rem 2rem;">
+    <div style="max-width:1280px; margin:0 auto; text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.45);">
+      © 2024 منارة للتطوير العقاري. جميع الحقوق محفوظة.
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

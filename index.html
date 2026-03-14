@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منارة للتطوير العقاري | بناء مستقبلك معنا</title>
+  <meta name="description" content="منارة للتطوير العقاري - شركة رائدة في شراء الأراضي وتطوير المشاريع السكنية وبيع الوحدات بجودة عالية وثقة تامة." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8rem;
+      animation: bounce 2s infinite;
+    }
+    .scroll-dot {
+      width: 28px;
+      height: 46px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+    }
+    .scroll-dot::before {
+      content: '';
+      width: 5px;
+      height: 8px;
+      background: white;
+      border-radius: 3px;
+      animation: scrollAnim 1.5s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+    @keyframes scrollAnim { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(12px)} }
+
+    .features-section { background: var(--gray-50); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .feature-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .feature-title { font-size: 1.15rem; font-weight: 800; color: var(--blue-900); margin-bottom: 0.5rem; font-family: 'Tajawal', sans-serif; }
+    .feature-desc { font-size: 0.9rem; color: var(--gray-600); line-height: 1.75; }
+
+    .mini-about { background: white; }
+    .mini-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .mini-about-img { border-radius: var(--radius-xl); overflow: hidden; height: 480px; box-shadow: var(--shadow-xl); }
+    .mini-about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-about-content {}
+    .check-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .check-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; color: var(--gray-700); line-height: 1.6; }
+    .check-list li::before { content: '✓'; width: 22px; height: 22px; background: var(--blue-50); color: var(--blue-600); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-500) 100%);
+      padding: 5rem 2rem;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    }
+    .cta-section .container { position: relative; z-index: 1; }
+    .cta-section h2 { font-size: clamp(1.8rem,3vw,3rem); font-weight: 900; margin-bottom: 1rem; font-family: 'Tajawal',sans-serif; }
+    .cta-section p { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 2rem; }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .mini-about-grid { grid-template-columns: 1fr; }
+      .mini-about-img { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شريط التنقل -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">م</div>
+      <div class="logo-text">
+        <span class="logo-name">منارة</span>
+        <span class="logo-sub">للتطوير العقاري</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="projects.html">مشاريعنا</a></li>
+      <li><a href="guide.html">دليل العقارات</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="units.html">الوحدات المتاحة</a></li>
+      <li><a href="contact.html" class="nav-cta">تواصل معنا</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- القائمة المتنقلة -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="projects.html">مشاريعنا</a></li>
+    <li><a href="guide.html">دليل العقارات</a></li>
+    <li><a href="services.html">الخدمات</a></li>
+    <li><a href="units.html">الوحدات المتاحة</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+</div>
+
+<!-- قسم الغلاف -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="images/hero.png" alt="مشروع سكني فاخر" loading="eager" />
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 <span>الشركة الرائدة في التطوير العقاري</span></div>
+    <h1 class="hero-title">
+      نبني أحلامك على
+      <span class="highlight">أرض الواقع</span>
+    </h1>
+    <p class="hero-desc">
+      منارة للتطوير العقاري تجمع بين الخبرة والابتكار لتقديم مشاريع سكنية متكاملة
+      تلبي طموحاتك وتتجاوز توقعاتك. من شراء الأراضي إلى تسليم مفتاحك.
+    </p>
+    <div class="hero-actions">
+      <a href="projects.html" class="btn btn-primary">🏢 استعرض مشاريعنا</a>
+      <a href="contact.html" class="btn btn-outline">📞 تواصل معنا الآن</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <h3>+15</h3>
+        <p>سنة خبرة</p>
+      </div>
+      <div class="hero-stat">
+        <h3>+50</h3>
+        <p>مشروع منجز</p>
+      </div>
+      <div class="hero-stat">
+        <h3>+2000</h3>
+        <p>وحدة سكنية</p>
+      </div>
+      <div class="hero-stat">
+        <h3>+5000</h3>
+        <p>عميل سعيد</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    <span>تمرير للأسفل</span>
+  </div>
+</section>
+
+<!-- شريط الإحصائيات -->
+<div class="stats-bar">
+  <div class="stats-bar-grid">
+    <div class="stat-item">
+      <h3>+15</h3>
+      <p>سنة في التطوير العقاري</p>
+    </div>
+    <div class="stat-item">
+      <h3>+50</h3>
+      <p>مشروع سكني منجز</p>
+    </div>
+    <div class="stat-item">
+      <h3>+2000</h3>
+      <p>وحدة سكنية مسلّمة</p>
+    </div>
+    <div class="stat-item">
+      <h3>98%</h3>
+      <p>نسبة رضا العملاء</p>
+    </div>
+  </div>
+</div>
+
+<!-- مميزاتنا -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">⭐ لماذا منارة</div>
+      <h2 class="section-title">نختلف في كل تفصيلة</h2>
+      <p class="section-subtitle">نحن لا نبني مجرد وحدات سكنية، بل نبني مجتمعات متكاملة تُلهم أصحابها وتُعزز جودة حياتهم.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🏗️</span>
+        <h3 class="feature-title">جودة بناء استثنائية</h3>
+        <p class="feature-desc">نستخدم أفضل مواد البناء والتقنيات الحديثة لضمان متانة وجودة تدوم لعقود طويلة.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📍</span>
+        <h3 class="feature-title">مواقع استراتيجية مميزة</h3>
+        <p class="feature-desc">نختار أراضينا بعناية فائقة في أكثر المواقع حيوية وقيمة لضمان أفضل عائد استثماري لعملائنا.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤝</span>
+        <h3 class="feature-title">شراكة وثقة حقيقية</h3>
+        <p class="feature-desc">نؤمن بأن العلاقة مع عميلنا هي شراكة حقيقية قائمة على الشفافية الكاملة والوفاء بالتزاماتنا.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- نبذة مختصرة عن الشركة -->
+<section class="mini-about">
+  <div class="container">
+    <div class="mini-about-grid">
+      <div class="mini-about-img">
+        <img src="images/project2.png" alt="مشروع منارة السكني" loading="lazy" />
+      </div>
+      <div class="mini-about-content">
+        <div class="section-tag">🏛️ من نحن</div>
+        <h2 class="section-title" style="text-align:right; margin-top: 0.5rem;">شركة تطوير عقاري تضع العميل في المقام الأول</h2>
+        <p style="color: var(--gray-600); line-height: 1.9; margin-bottom: 0.5rem;">
+          منارة للتطوير العقاري شركة مرخصة ومتخصصة في شراء الأراضي، تطويرها وتحويلها إلى مجمعات سكنية عصرية منذ أكثر من خمسة عشر عامًا.
+        </p>
+        <p style="color: var(--gray-600); line-height: 1.9; margin-bottom: 1.5rem;">
+          نجمع بين العقلية الاستثمارية والحس المعماري الراقي لنقدم وحدات سكنية تُضاهي المعايير الدولية وتناسب الذوق العربي الأصيل.
+        </p>
+        <ul class="check-list">
+          <li>خبرة تمتد لأكثر من خمسة عشر عامًا في التطوير العقاري</li>
+          <li>فريق هندسي ومعماري متميز من نخبة المتخصصين</li>
+          <li>شراكات استراتيجية مع كبرى شركات المقاولات</li>
+          <li>حلول تمويلية مرنة لتيسير التملك على عملائنا</li>
+          <li>دعم ما بعد البيع وصيانة متكاملة</li>
+        </ul>
+        <a href="about.html" class="btn btn-primary">اعرف أكثر عنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- أبرز المشاريع -->
+<section style="background: var(--gray-50);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🏙️ مشاريعنا</div>
+      <h2 class="section-title">أبرز مشاريعنا السكنية</h2>
+      <p class="section-subtitle">اكتشف مجموعة من مشاريعنا المتميزة التي تعكس رؤيتنا في التطوير العقاري الراقي.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/project1.png" alt="مشروع واحة الأندلس" loading="lazy" />
+          <span class="project-badge badge-sale">متاح للبيع</span>
+        </div>
+        <div class="project-body">
+          <div class="project-location">📍 الرياض - حي النرجس</div>
+          <h3 class="project-name">واحة الأندلس السكنية</h3>
+          <p class="project-desc">مجمع سكني فاخر يضم شققًا وفيلات بتصاميم عصرية ومرافق متكاملة في قلب الرياض.</p>
+          <div class="project-meta">
+            <div class="project-meta-item">
+              <span class="label">عدد الوحدات</span>
+              <span class="value">120 وحدة</span>
+            </div>
+            <div class="project-meta-item">
+              <span class="label">المساحات</span>
+              <span class="value">120 - 350 م²</span>
+            </div>
+          </div>
+          <a href="projects.html" class="btn btn-outline-blue" style="width:100%; justify-content:center;">عرض التفاصيل</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/project2.png" alt="مشروع نخيل الغرب" loading="lazy" />
+          <span class="project-badge badge-active">قيد الإنشاء</span>
+        </div>
+        <div class="project-body">
+          <div class="project-location">📍 جدة - حي الحمراء</div>
+          <h3 class="project-name">نخيل الغرب السكني</h3>
+          <p class="project-desc">برج سكني أنيق يوفر إطلالات بانورامية مذهلة ووحدات بتشطيبات فاخرة في موقع متميز بجدة.</p>
+          <div class="project-meta">
+            <div class="project-meta-item">
+              <span class="label">عدد الوحدات</span>
+              <span class="value">85 وحدة</span>
+            </div>
+            <div class="project-meta-item">
+              <span class="label">المساحات</span>
+              <span class="value">90 - 220 م²</span>
+            </div>
+          </div>
+          <a href="projects.html" class="btn btn-outline-blue" style="width:100%; justify-content:center;">عرض التفاصيل</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="images/project3.png" alt="مشروع الياسمين" loading="lazy" />
+          <span class="project-badge badge-complete">مكتمل</span>
+        </div>
+        <div class="project-body">
+          <div class="project-location">📍 الدمام - حي اليرموك</div>
+          <h3 class="project-name">مجمع الياسمين الفاخر</h3>
+          <p class="project-desc">مشروع سكني مكتمل يضم فيلات متعددة الغرف بحدائق خاصة ومواقف سيارات وأمن على مدار الساعة.</p>
+          <div class="project-meta">
+            <div class="project-meta-item">
+              <span class="label">عدد الوحدات</span>
+              <span class="value">60 فيلا</span>
+            </div>
+            <div class="project-meta-item">
+              <span class="label">المساحات</span>
+              <span class="value">280 - 500 م²</span>
+            </div>
+          </div>
+          <a href="projects.html" class="btn btn-outline-blue" style="width:100%; justify-content:center;">عرض التفاصيل</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="projects.html" class="btn btn-primary">عرض جميع المشاريع</a>
+    </div>
+  </div>
+</section>
+
+<!-- لماذا نحن -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:var(--blue-200);">💎 مزايانا</div>
+      <h2 class="section-title" style="color:white;">لماذا تختار منارة؟</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.75);">نقدم ما لا يقدمه غيرنا من خلال منظومة متكاملة من المزايا التنافسية.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏛️</div>
+        <h3 class="why-title">مصداقية وشفافية</h3>
+        <p class="why-desc">نؤمن بالوضوح التام في كل خطوة من خطوات الصفقة، من التعاقد حتى التسليم.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔧</div>
+        <h3 class="why-title">جودة بناء معتمدة</h3>
+        <p class="why-desc">جميع مشاريعنا تمر بعمليات تفتيش ورقابة جودة صارمة وفق أعلى المعايير الدولية.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📅</div>
+        <h3 class="why-title">التزام بالمواعيد</h3>
+        <p class="why-desc">سجلنا يتحدث عنا: 95% من مشاريعنا سُلّمت في موعدها المحدد أو قبله.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3 class="why-title">حلول تمويلية مرنة</h3>
+        <p class="why-desc">نوفر خيارات سداد وتمويل متنوعة تتناسب مع مختلف الميزانيات والاحتياجات.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <h3 class="why-title">بيئة حياة متكاملة</h3>
+        <p class="why-desc">مشاريعنا مصممة لتوفير حياة فاخرة متكاملة بكل ما تحتاجه من خدمات ومرافق.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛠️</div>
+        <h3 class="why-title">دعم ما بعد التسليم</h3>
+        <p class="why-desc">علاقتنا بعملائنا لا تنتهي عند التسليم، بل نوفر دعمًا وصيانة متكاملة لسنوات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- دعوة للتواصل -->
+<section class="cta-section">
+  <div class="container">
+    <h2>هل أنت مستعد لامتلاك وحدتك السكنية؟</h2>
+    <p>تواصل مع فريقنا المتخصص اليوم للحصول على استشارة مجانية ومعرفة أفضل الخيارات الملائمة لك.</p>
+    <div class="cta-actions">
+      <a href="units.html" class="btn btn-gold">استعرض الوحدات المتاحة</a>
+      <a href="contact.html" class="btn btn-outline">احجز استشارة مجانية</a>
+    </div>
+  </div>
+</section>
+
+<!-- التذييل -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">م</div>
+          <div class="logo-text">
+            <span class="logo-name">منارة</span>
+            <span class="logo-sub">للتطوير العقاري</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          منارة للتطوير العقاري شركة رائدة في شراء الأراضي وتطوير المشاريع السكنية الفاخرة وبيع الوحدات بأعلى معايير الجودة والأمانة.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="تويتر">𝕏</a>
+          <a href="#" class="social-link" aria-label="انستغرام">📷</a>
+          <a href="#" class="social-link" aria-label="لينكد إن">💼</a>
+          <a href="#" class="social-link" aria-label="واتساب">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>التنقل السريع</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="projects.html">مشاريعنا</a></li>
+          <li><a href="guide.html">دليل العقارات</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="units.html">الوحدات المتاحة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="services.html">شراء الأراضي</a></li>
+          <li><a href="services.html">تطوير المشاريع</a></li>
+          <li><a href="services.html">إدارة البناء</a></li>
+          <li><a href="services.html">بيع الوحدات</a></li>
+          <li><a href="services.html">الاستشارات العقارية</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="tel:+966500000000">📞 +966 50 000 0000</a></li>
+          <li><a href="mailto:info@manara-realestate.com">✉️ info@manara-realestate.com</a></li>
+          <li><a href="#">📍 الرياض، المملكة العربية السعودية</a></li>
+          <li><a href="#">🕐 الأحد - الخميس: 8 ص - 6 م</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 2rem;">
+    <div style="max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; color:rgba(255,255,255,0.45); flex-wrap:wrap; gap:0.5rem;">
+      <span>© 2024 منارة للتطوير العقاري. جميع الحقوق محفوظة.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="#" style="color:rgba(255,255,255,0.45); text-decoration:none;">سياسة الخصوصية</a>
+        <a href="#" style="color:rgba(255,255,255,0.45); text-decoration:none;">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
